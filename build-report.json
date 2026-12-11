@@ -1,26 +1,35 @@
 {
-  "added_names": [],
-  "added_percent_of_previous": 0.0,
+  "added_names": [
+    "gateway-ink.amazon.com",
+    "lg-channelplus-eu-beacons.xumo.com",
+    "lgads.adsmeasurement.com"
+  ],
+  "added_percent_of_previous": 1.36,
   "change_guard_override": false,
   "excluded_parent_or_protected_domains": [
     "myhomescreen.tv"
   ],
   "input_exact_rules": 2,
-  "input_suffix_rules": 220,
-  "input_unique_block_names": 222,
+  "input_suffix_rules": 219,
+  "input_unique_block_names": 221,
   "note": "This is an exact-hostname subset, not full AdGuard matching; regex/suffix coverage and allowlist precedence are absent.",
-  "output_exact_names": 221,
-  "output_sha256": "dcd7de653f82fc769f0176d96d731e59b75f5a6ed2504d4e873bfe77c77c2f62",
+  "output_exact_names": 220,
+  "output_sha256": "445034cdf9f1b56ab9d5a720764ab368a4c6969d0a69a9a5bfb086d2f86bd36f",
   "previous_exact_names": 221,
   "protected_exact_exceptions": 1,
   "protected_suffix_exceptions": 134,
-  "removed_names": [],
-  "removed_percent_of_previous": 0.0,
-  "suffix_rules_reduced_to_exact_names": 219,
-  "unsupported_regex_rules": 7,
+  "removed_names": [
+    "admeasurement.com",
+    "exc-jrnl-eu.vidaahub.com",
+    "policy-jrnl-eu.vidaahub.com",
+    "ter-jrnl-eu.vidaahub.com"
+  ],
+  "removed_percent_of_previous": 1.81,
+  "suffix_rules_reduced_to_exact_names": 218,
+  "unsupported_regex_rules": 8,
   "upstream": "https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/main/blocklist.txt",
-  "upstream_commit": "4554ce56ba70b1bbc74d31f5882ba45a83ce69f1",
-  "upstream_content_sha256": "a9deb83bcbe2b5754e9dbbb6551df907c9be57448493e6bf6c122a790a5af755",
+  "upstream_commit": "a92d590a4be1ccb61ba01098822531f373637129",
+  "upstream_content_sha256": "c7571ea1195393ff5c7947aa72f42bed05158cc0de87f15c8b06f1f281fa3f64",
   "upstream_protected_names": 135,
-  "upstream_version": "2026.11.01"
+  "upstream_version": "2026.12.11"
 }

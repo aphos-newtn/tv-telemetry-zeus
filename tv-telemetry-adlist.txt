@@ -1,6 +1,6 @@
 # RouterOS Adlist - Okazakee TV telemetry (default tier)
 # Source: https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/main/blocklist.txt
-# Upstream version: 2026.11.01
+# Upstream version: 2026.12.11
 # Exact hostnames only: suffix / regex / allowlist behaviour is NOT preserved.
 # Protected hostnames and conflicting parents are excluded.
 
@@ -33,7 +33,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 adconsent.samsungrs.com
 adeng-identity-prod3.bdp.roku.com
 adgrx.com
-admeasurement.com
 ads-portal-cdn.vidaatv.net
 ads-privacy.vidaahub.com
 ads-us-east-1.delivery.roku.com
@@ -91,12 +90,12 @@ digitalhomeservices.yahoo.com
 dls.di.atlas.samsung.com
 dvb.pandora.xiaomi.com
 eic-gfts.lge.com
-exc-jrnl-eu.vidaahub.com
 experiments-prod.smartcasttv.com
 facemap.foldlife.net
 flingo.tv
 game.internetat.tv
 gamespromotion.samsungcloudsolution.com
+gateway-ink.amazon.com
 h5.tv.mi.com
 hbbtv-extern-fe01.sim-technik.de
 hbbtv01p.anixe.net
@@ -114,6 +113,8 @@ insights.video.a2z.com
 item-tracking.dev.sr.roku.com
 lat-services.api.data.roku.com
 legacyportal.nettvservices.com
+lg-channelplus-eu-beacons.xumo.com
+lgads.adsmeasurement.com
 lgsmartad.com
 lgtvcommon.com
 log.internetat.tv
@@ -141,7 +142,6 @@ philips-android-promo.titanos.tv
 philips-beacons.xumo.com
 pipeaota.com
 pixel.web.roku.com
-policy-jrnl-eu.vidaahub.com
 prderrordumphsm.samsungcloudsolution.com
 prderrordumpssm.samsungcloudsolution.net
 premium-videos.telly.com
@@ -191,7 +191,6 @@ sstreams.ads.vizio.com
 sttc-az-recommend-ui.vidaahub.com
 svwindow.samsungcloudsolution.com
 sys.tv.india.xiaomi.com
-ter-jrnl-eu.vidaahub.com
 test.samsungrm.net
 traces.sr.roku.com
 track.sr.roku.com
