@@ -3,7 +3,7 @@
 
 AdGuard suffix matching, regex and allowlist precedence cannot be reproduced by
 RouterOS DNS Adlist. This script never claims that its output is equivalent.
-Only Python's standard library is required.
+Online builds use Git to resolve the upstream branch.
 """
 from __future__ import annotations
 
@@ -12,13 +12,14 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import tempfile
 import urllib.request
 from pathlib import Path
 
 REPO = "Okazakee/tv-dns-blocklist"
 SOURCE_URL = f"https://raw.githubusercontent.com/{REPO}/main/blocklist.txt"
-COMMITS_URL = f"https://api.github.com/repos/{REPO}/commits?path=blocklist.txt&per_page=1"
+UPSTREAM_REF = "refs/heads/main"
 MAX_SOURCE_BYTES = 1_000_000
 MAX_REMOVAL_PERCENT = 10.0
 MAX_ADDITION_PERCENT = 25.0
@@ -28,7 +29,7 @@ BLOCK = re.compile(r"\|\|([a-z0-9._-]+)\^")
 ALLOW = re.compile(r"@@(\|\|?|)([a-z0-9._-]+)\^\$important")
 VERSION = re.compile(r"20\d{2}\.\d{2}\.\d{2}(?:\.\d+)*\Z")
 COMMIT = re.compile(r"[0-9a-f]{40}\Z")
-HEADERS = {"User-Agent": "RouterOS-TV-Telemetry-Converter/2.0", "Accept": "application/vnd.github+json"}
+HEADERS = {"User-Agent": "RouterOS-TV-Telemetry-Converter/2.0"}
 
 
 def validate_domain(domain: str) -> str:
@@ -170,13 +171,16 @@ def get_url(url: str) -> bytes:
 
 
 def fetch_upstream() -> tuple[str, str, str]:
-    """Resolve a file commit, then fetch by immutable commit URL (avoids race)."""
-    commits = json.loads(get_url(COMMITS_URL).decode("utf-8"))
-    if not isinstance(commits, list) or not commits or not isinstance(commits[0], dict):
-        raise ValueError("Unexpected GitHub commits API response")
-    commit = commits[0].get("sha")
-    if not isinstance(commit, str) or not COMMIT.fullmatch(commit):
-        raise ValueError("Invalid upstream commit SHA")
+    """Pin the upstream branch without using the shared GitHub REST quota."""
+    # Clear checkout's extra HTTP headers for this public repository.
+    ref = subprocess.check_output(
+        ["git", "-c", "http.extraHeader=", "ls-remote", "--exit-code", "--refs",
+         f"https://github.com/{REPO}.git", UPSTREAM_REF],
+        text=True, timeout=30, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+    )
+    commit, _, branch = ref.removesuffix("\n").partition("\t")
+    if branch != UPSTREAM_REF or not COMMIT.fullmatch(commit):
+        raise ValueError("Invalid upstream Git reference")
     url = f"https://raw.githubusercontent.com/{REPO}/{commit}/blocklist.txt"
     raw = get_url(url)
     return raw.decode("utf-8"), commit, sha256(raw)

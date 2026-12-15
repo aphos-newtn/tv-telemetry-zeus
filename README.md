@@ -36,7 +36,7 @@ Protected entries (`@@...$important`) are **not** imported as allowlist rules. T
 GitHub Actions runs [the workflow](.github/workflows/update.yml) every day at **05:17 UTC**, with manual execution under **Actions → Update TV telemetry feed → Run workflow**. It:
 
 1. Runs offline unit tests.
-2. Resolves the latest upstream commit affecting `blocklist.txt`, then downloads the file **pinned to that immutable commit**.
+2. Uses `git ls-remote` to resolve upstream `main`, then downloads `blocklist.txt` **pinned to that immutable commit**. This avoids the anonymous GitHub REST API quota.
 3. Validates supported syntax, a dated upstream version, list size and protected rules.
 4. Converts supported entries and checks additions/deletions against the previously published feed.
 5. Stops automatically if **more than 10% of names were removed** or **more than 25% were added** relative to the previous feed.
@@ -60,7 +60,7 @@ Review `git diff -- tv-telemetry-adlist.txt build-report.json` before committing
 
 ## Local development
 
-Python 3.10+ is recommended; no third-party Python packages are required.
+Online builds require Git. Python 3.10+ is recommended. Offline conversion and tests use only the Python standard library.
 
 ```bash
 python3 -m unittest discover -s tests -v

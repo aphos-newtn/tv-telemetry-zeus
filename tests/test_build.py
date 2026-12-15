@@ -1,6 +1,6 @@
 """Offline tests for the RouterOS DNS Adlist converter and publication safeguards."""
 import hashlib
-import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -156,23 +156,35 @@ class FetchTests(unittest.TestCase):
     def test_immutable_commit_fetch_and_hash(self):
         upstream = fixture().encode()
         commit = "a" * 40
-        with patch("build.get_url", side_effect=[json.dumps([{"sha": commit}]).encode(), upstream]) as fetch:
+        with patch("build.subprocess.check_output", return_value=f"{commit}\trefs/heads/main\n") as git, \
+                patch("build.get_url", return_value=upstream) as fetch:
             text, result_commit, digest = fetch_upstream()
         self.assertEqual(text, fixture())
         self.assertEqual(result_commit, commit)
         self.assertEqual(digest, hashlib.sha256(upstream).hexdigest())
-        self.assertIn(commit, fetch.call_args_list[1].args[0])
+        self.assertEqual(git.call_args.args[0][-2:], [
+            "https://github.com/Okazakee/tv-dns-blocklist.git", "refs/heads/main",
+        ])
+        fetch.assert_called_once_with(
+            f"https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/{commit}/blocklist.txt"
+        )
 
-    def test_invalid_commit_rejected_before_raw_download(self):
-        with patch("build.get_url", return_value=b'[{"sha": "not-a-sha"}]') as fetch:
-            with self.assertRaises(ValueError):
-                fetch_upstream()
-        self.assertEqual(fetch.call_count, 1)
+    def test_invalid_or_ambiguous_ref_rejected_before_download(self):
+        valid = "a" * 40 + "\trefs/heads/main\n"
+        for ref in ("", "not-a-sha\trefs/heads/main\n", valid.replace("main", "other"), valid * 2):
+            with self.subTest(ref=ref), patch("build.subprocess.check_output", return_value=ref), \
+                    patch("build.get_url") as fetch:
+                with self.assertRaisesRegex(ValueError, "Invalid upstream Git reference"):
+                    fetch_upstream()
+                fetch.assert_not_called()
 
-    def test_unexpected_api_shape_rejected(self):
-        with patch("build.get_url", return_value=b'{"message":"rate limit"}'):
-            with self.assertRaises(ValueError):
-                fetch_upstream()
+    def test_git_failure_does_not_fall_back_to_unpinned_download(self):
+        for error in (subprocess.CalledProcessError(2, "git"), subprocess.TimeoutExpired("git", 30)):
+            with self.subTest(error=error), patch("build.subprocess.check_output", side_effect=error), \
+                    patch("build.get_url") as fetch:
+                with self.assertRaises(type(error)):
+                    fetch_upstream()
+                fetch.assert_not_called()
 
 
 if __name__ == "__main__":
