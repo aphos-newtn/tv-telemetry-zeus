@@ -1,6 +1,6 @@
 # RouterOS Adlist - Okazakee TV telemetry (default tier)
 # Source: https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/main/blocklist.txt
-# Upstream version: 2026.12.11
+# Upstream version: 2026.12.30
 # Exact hostnames only: suffix / regex / allowlist behaviour is NOT preserved.
 # Protected hostnames and conflicting parents are excluded.
 
@@ -33,7 +33,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 adconsent.samsungrs.com
 adeng-identity-prod3.bdp.roku.com
 adgrx.com
-ads-portal-cdn.vidaatv.net
 ads-privacy.vidaahub.com
 ads-us-east-1.delivery.roku.com
 ads.gcp.roku.com
@@ -66,7 +65,6 @@ api.cupid.ptqy.gitv.tv
 api.statsig.com
 api.thetake.com
 assets.sr.roku.com
-beacon-partner.web.roku.com
 beacon.web.roku.com
 bif.sr.roku.com
 bravia.dl.playstation.net
@@ -86,7 +84,6 @@ device-messaging-na.amazon.com
 device-metrics-us.amazon.com
 devicelog.samsungcloudsolution.net
 devicemessaging.us-east-1.amazon.com
-digitalhomeservices.yahoo.com
 dls.di.atlas.samsung.com
 dvb.pandora.xiaomi.com
 eic-gfts.lge.com
@@ -145,7 +142,6 @@ pixel.web.roku.com
 prderrordumphsm.samsungcloudsolution.com
 prderrordumpssm.samsungcloudsolution.net
 premium-videos.telly.com
-promotions-prod.smartcasttv.com
 ptmi.gitv.pandora.xiaomi.com
 pull.mitv.pandora.xiaomi.com
 qoe.samsungcloud.tv
@@ -160,7 +156,6 @@ redbutton-lb-prod.redbutton.de
 redbutton.sim-technik.de
 regi.di.atlas.samsung.com
 rlog4.vizio.com
-rlog_sem.vizio.com
 roku-beacons.xumo.com
 roku.adsmeasurement.com
 rpt-ads.vidaahub.com
