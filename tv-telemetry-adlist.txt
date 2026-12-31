@@ -1,6 +1,6 @@
 # RouterOS Adlist - Okazakee TV telemetry (default tier)
 # Source: https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/main/blocklist.txt
-# Upstream version: 2026.12.30
+# Upstream version: 2026.12.31
 # Exact hostnames only: suffix / regex / allowlist behaviour is NOT preserved.
 # Protected hostnames and conflicting parents are excluded.
 
@@ -23,7 +23,6 @@ ad-broker-prod.smartcasttv.com
 ad-cmp.hismarttv.com
 ad-download-mam.hismarttv.com
 ad-download.hismarttv.com
-ad-eng-bl.prod.rpay.int.roku.com
 ad-imp.hismarttv.com
 ad.71i.de
 ad.lgappstv.com
@@ -77,7 +76,6 @@ connecttv.pelmorex.com
 content-engagement-metrics.smartcasttv.com
 customer-feedbacks.web.roku.com
 d3p8zr0ffa9t17.cloudfront.net
-data.mistat.intl.miui.com
 database01p.anixe.net
 de.ioam.de
 device-messaging-na.amazon.com
