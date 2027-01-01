@@ -1,6 +1,6 @@
 # RouterOS Adlist - Okazakee TV telemetry (default tier)
 # Source: https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/main/blocklist.txt
-# Upstream version: 2026.12.31
+# Upstream version: 2027.01.01
 # Exact hostnames only: suffix / regex / allowlist behaviour is NOT preserved.
 # Protected hostnames and conflicting parents are excluded.
 
@@ -118,7 +118,6 @@ logs.sr.roku.com
 logs1409.xiti.com
 mas-sdk.amazon.com
 minerva.devices.a2z.com
-mistat.intl.miui.com.edgesuite.net
 mitv.tracking.intl.miui.com
 mobile-collector.newrelic.com
 mobileanalytics.us-east-1.amazonaws.com

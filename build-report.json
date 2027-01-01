@@ -6,24 +6,23 @@
     "myhomescreen.tv"
   ],
   "input_exact_rules": 2,
-  "input_suffix_rules": 212,
-  "input_unique_block_names": 214,
+  "input_suffix_rules": 211,
+  "input_unique_block_names": 213,
   "note": "This is an exact-hostname subset, not full AdGuard matching; regex/suffix coverage and allowlist precedence are absent.",
-  "output_exact_names": 213,
-  "output_sha256": "5652b7fe65cfd329b363ae307cd8df1a4d6d510825b767dc266d97cea0b499b1",
-  "previous_exact_names": 215,
+  "output_exact_names": 212,
+  "output_sha256": "a3d1171b5171c31148c30bc3f24d28d61f32e0a197017ce89141ad7be10049f9",
+  "previous_exact_names": 213,
   "protected_exact_exceptions": 1,
   "protected_suffix_exceptions": 134,
   "removed_names": [
-    "ad-eng-bl.prod.rpay.int.roku.com",
-    "data.mistat.intl.miui.com"
+    "mistat.intl.miui.com.edgesuite.net"
   ],
-  "removed_percent_of_previous": 0.93,
-  "suffix_rules_reduced_to_exact_names": 211,
+  "removed_percent_of_previous": 0.47,
+  "suffix_rules_reduced_to_exact_names": 210,
   "unsupported_regex_rules": 9,
   "upstream": "https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/main/blocklist.txt",
-  "upstream_commit": "1d48b6aac8b7f8c0fbb538b143b7ff39a7d7fbb8",
-  "upstream_content_sha256": "35edb78ba3e93190557b39630f45aa8f9745c076f406f980d5830654fdf1c8e0",
+  "upstream_commit": "ff57c5f655391334a495005ff58b556f5b948b0a",
+  "upstream_content_sha256": "b3af2406ac1fee4d74c1fe459cd1d00a6531a6950cdc7057199fd61f02a77828",
   "upstream_protected_names": 135,
-  "upstream_version": "2026.12.31"
+  "upstream_version": "2027.01.01"
 }
